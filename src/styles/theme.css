@@ -1,0 +1,192 @@
+/* ---------------------------------------------------------------------------
+   THEME — design tokens (Tailwind v4 @theme) + base + type system
+   Display 1 (cracked gothic) : Metal Mania   → WebGL title, KNEEL
+   Display 2 (angular block)  : Anton         → numerals, relic names
+   Text                       : Cinzel / Cormorant SC
+   Metadata                   : JetBrains Mono
+--------------------------------------------------------------------------- */
+@theme {
+  --font-display: "Metal Mania", "Cinzel", Georgia, serif;
+  --font-block: "Anton", "Impact", "Arial Narrow", sans-serif;
+  --font-serif: "Cinzel", "Cormorant SC", Georgia, serif;
+  --font-sc: "Cormorant SC", "Cinzel", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  --color-ink: #050304;
+  --color-bone: #e9e2d6;
+  --color-ash: #8d857c;
+  --color-ember: #ff6a2b;
+  --color-ember-core: #ffe2c4;
+  --color-copper: #8a3d1e;
+  --color-violet: #6b3dff;
+  --color-neon: #b89bff;
+  --color-rim: #ffd2b0;
+
+  --ease-decree: cubic-bezier(0.76, 0, 0.18, 1);
+  --ease-blade: cubic-bezier(0.12, 0.82, 0.2, 1);
+}
+
+html {
+  background: var(--color-ink);
+  color: var(--color-bone);
+  font-family: var(--font-serif);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+html.is-locked,
+html.is-locked body {
+  overflow: hidden;
+}
+body {
+  margin: 0;
+  overscroll-behavior: none;
+  min-height: 100vh;
+}
+::selection {
+  background: var(--color-ember);
+  color: var(--color-ink);
+}
+:focus-visible {
+  outline: 1px solid var(--color-neon);
+  outline-offset: 5px;
+}
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+@media (pointer: fine) {
+  html.has-cursor,
+  html.has-cursor * {
+    cursor: none !important;
+  }
+}
+
+/* --- type roles -------------------------------------------------------- */
+.meta {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  line-height: 1.6;
+  text-transform: uppercase;
+  color: var(--color-ash);
+}
+.meta b,
+.meta strong {
+  font-weight: 400;
+  color: var(--color-bone);
+}
+.phrase {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(12px, 1.35vw, 21px);
+  letter-spacing: 0.46em;
+  line-height: 1.7;
+  text-transform: uppercase;
+  text-shadow: 0 0 28px rgba(5, 3, 4, 0.9);
+}
+.statement {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(27px, 4.7vw, 78px);
+  letter-spacing: 0.06em;
+  line-height: 1.04;
+  text-transform: uppercase;
+  text-shadow: 0 2px 40px rgba(5, 3, 4, 0.75);
+}
+.whisper {
+  font-family: var(--font-sc);
+  font-weight: 500;
+  font-size: clamp(20px, 2.5vw, 40px);
+  letter-spacing: 0.34em;
+  text-shadow: 0 0 30px rgba(5, 3, 4, 0.9);
+}
+.note {
+  font-family: var(--font-sc);
+  font-weight: 500;
+  font-size: clamp(14px, 1.15vw, 18px);
+  letter-spacing: 0.06em;
+  line-height: 1.55;
+  color: color-mix(in srgb, var(--color-bone) 78%, transparent);
+  text-shadow: 0 0 22px rgba(5, 3, 4, 0.95);
+}
+.face-block {
+  font-family: var(--font-block);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
+/* --- RGB glitch on hover (links / menu items) ------------------------------ */
+.glitch {
+  position: relative;
+  display: inline-block;
+}
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.glitch:hover::before,
+.glitch:focus-visible::before {
+  opacity: 0.85;
+  color: var(--color-ember);
+  clip-path: inset(0 0 52% 0);
+  animation: glitch 0.32s steps(2) infinite;
+}
+.glitch:hover::after,
+.glitch:focus-visible::after {
+  opacity: 0.85;
+  color: var(--color-neon);
+  clip-path: inset(48% 0 0 0);
+  animation: glitch 0.32s steps(2) reverse infinite;
+}
+@keyframes glitch {
+  0% {
+    transform: translate(-3px, 0);
+  }
+  50% {
+    transform: translate(3px, -1px);
+  }
+  100% {
+    transform: translate(-1px, 1px);
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes pulseLine {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  45% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  55% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glitch:hover::before,
+  .glitch:hover::after {
+    animation: none;
+  }
+}
